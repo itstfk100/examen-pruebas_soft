@@ -10,5 +10,7 @@ public interface MultaRepository extends JpaRepository<Multa, Long> {
     List<Multa> findByVehiculo_Id(Long vehiculoId);
     List<Multa> findByInfractor_IdAndEstado(Long infractorId, EstadoMulta estado);
     List<Multa> findByVehiculo_IdAndEstado(Long vehiculoId, EstadoMulta estado);
+    List<Multa> findByEstado(EstadoMulta estado);
     boolean existsByCodigo(String codigo);
+    long countByInfractorIdAndEstado(Long infractorId, EstadoMulta estado);
 }

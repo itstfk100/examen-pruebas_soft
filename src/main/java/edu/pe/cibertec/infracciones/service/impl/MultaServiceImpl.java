@@ -95,6 +95,21 @@ public class MultaServiceImpl implements IMultaService {
                 .toList();
     }
 
+    @Override
+    public void actualizarEstados() {
+        List<Multa> multasPendientes =
+                multaRepository.findByEstado(EstadoMulta.PENDIENTE);
+
+        for (Multa multa : multasPendientes) {
+            if (multa.getFechaVencimiento().isBefore(LocalDate.now())) {
+                multa.setEstado(EstadoMulta.VENCIDA);
+                multaRepository.save(multa);
+            }
+        }
+    }
+
+
+
     private MultaResponseDTO mapToResponse(Multa multa) {
         MultaResponseDTO dto = new MultaResponseDTO();
         dto.setId(multa.getId());
