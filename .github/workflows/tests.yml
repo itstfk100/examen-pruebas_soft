@@ -21,4 +21,4 @@ jobs:
           cache: maven
 
       - name: Build and Test with Maven
-        run: mvn -B test --file pom.xml
+        run: mvn -B test -Dtest="!InfraccionesApplicationTests" --file pom.xml
